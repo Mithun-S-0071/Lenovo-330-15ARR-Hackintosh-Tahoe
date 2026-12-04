@@ -13,7 +13,7 @@ This EFI is based on testing with the Ryzen 5 2500U variant. It is intended as a
 | Component | Specification | Status | Driver / Configuration |
 | :--- | :--- | :--- | :--- |
 | **Laptop** | Lenovo IdeaPad 330-15ARR | Tested | AMD Ryzen variant |
-| **CPU** | AMD Ryzen 5 2500U (Picasso / Raven Ridge) | Working in testing | AMD Vanilla kernel patches |
+| **CPU** | AMD Ryzen 5 2500U (Raven Ridge) | Working in testing | AMD Vanilla kernel patches |
 | **GPU** | AMD Radeon Vega 8 | Tested | NootedRed.kext |
 | **RAM** | 20GB DDR4 | Detected | UMA framebuffer configuration |
 | **Audio** | Realtek ALC230 (DEV_0230) | Configuration included | AppleALC.kext |
