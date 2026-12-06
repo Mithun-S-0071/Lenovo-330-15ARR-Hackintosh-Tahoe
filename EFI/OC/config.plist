@@ -250,7 +250,7 @@
 				<key>built-in</key>
 				<data>AA==</data>
 				<key>layout-id</key>
-				<data>FAAAAA==</data>
+				<data>DQAAAA==</data>
 			</dict>
 		</dict>
 		<key>Delete</key>
@@ -1871,7 +1871,7 @@
 				<key>SystemAudioVolume</key>
 				<data>Rg==</data>
 				<key>boot-args</key>
-				<string>-v debug=0x100 keepsyms=1 npci=0x3000 -vi2c-force-polling mtk7902=1</string>
+				<string>-v debug=0x100 keepsyms=1 npci=0x3000 -vi2c-force-polling mtk7902=1 alcid=13</string>
 				<key>csr-active-config</key>
 				<data>AwoAAA==</data>
 				<key>prev-lang:kbd</key>

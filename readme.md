@@ -16,14 +16,14 @@ This EFI is based on testing with the Ryzen 5 2500U variant. It is intended as a
 | **CPU** | AMD Ryzen 5 2500U (Raven Ridge) | Working in testing | AMD Vanilla kernel patches |
 | **GPU** | AMD Radeon Vega 8 | Tested | NootedRed.kext |
 | **RAM** | 20GB DDR4 | Detected | UMA framebuffer configuration |
-| **Audio** | Realtek ALC230 (DEV_0230) | Configuration included | AppleALC.kext |
+| **Audio** | Realtek ALC230 (DEV_0230) | Working (including wired headphone detection) | AppleALC.kext + SimpleHDA.kext (`alcid=13`) |
 | **Keyboard** | Lenovo PS/2 Keyboard | Working | VoodooPS2Controller.kext |
 | **Touchpad** | ELAN061E | Working (with gestures) | VoodooI2C.kext + VoodooI2CELAN.kext |
 | **Ethernet** | Realtek RTL8111-family controller | Configuration included | RealtekRTL8111.kext |
 | **Wi-Fi** | Wireless card varies by configuration | Not included | Requires a compatible card-specific driver |
 | **Bluetooth** | Depends on the installed wireless card | Not included | Requires a compatible Bluetooth driver |
 
-**Testing status:** The EFI successfully boots into macOS Tahoe desktop. Keyboard input, `ELAN061E` touchpad with full multitouch gestures, and Bluetooth are working. Built-in audio (`ALC230`) is still under investigation.
+**Testing status:** The EFI successfully boots into the macOS Tahoe desktop. Built-in audio (`ALC230`, including wired headphone jack detection), keyboard input, `ELAN061E` touchpad with full multitouch gestures, and Bluetooth are working.
 
 ---
 
@@ -78,7 +78,7 @@ Keep a separate backup of your original EFI so you can return to your existing o
 
 The built-in Lenovo keyboard uses:
 
-`VoodooPS2Controller.kext`
+`VoodooPS2Controller.kext`  
 
 ### ELAN061E Touchpad
 
@@ -177,8 +177,8 @@ Some hardware may require additional configuration after installation.
 - No Wi-Fi or Bluetooth drivers are included.
 - Wireless drivers must match the exact installed hardware.
 - Wi-Fi and Bluetooth require separate driver configurations.
-- `VoodooI2CELAN.kext` is not enabled because it caused touchpad-related freezes during testing.
-- Basic touchpad pointer input works through the generic PS/2 mouse path.
+- `VoodooI2CELAN.kext` requires matching build ABI with `VoodooI2C.kext` (`2026-12-05` build included) and `-vi2c-force-polling` for full touchpad gestures without freezing.
+- Built-in audio (`Realtek ALC230`) uses `SimpleHDA.kext` + `AppleALC.kext` with `alcid=13`, `built-in` `<00>` on `PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x6)`, and `class-code` `<00800400>` on `PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x1)` so Lilu/AppleALC routes `AppleHDAController` patches to the analog controller (`1022:15E3`).
 - USB mapping is specific to the tested laptop and may require modification on other systems.
 - ACPI tables, device properties, SMBIOS configuration and kernel patches may require adjustments for different hardware.
 
