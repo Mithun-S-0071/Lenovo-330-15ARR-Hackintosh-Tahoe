@@ -23,9 +23,8 @@ This EFI is based on testing with the Ryzen 5 2500U variant. It is intended as a
 | **Wi-Fi** | Wireless card varies by configuration | Not included | Requires a compatible card-specific driver |
 | **Bluetooth** | Depends on the installed wireless card | Not included | Requires a compatible Bluetooth driver |
 
-**Testing status:** The EFI successfully boots into the macOS Tahoe desktop. Built-in audio (`ALC230`, including wired headphone jack detection), keyboard input, `ELAN061E` touchpad with full multitouch gestures, and Bluetooth are working.
-
 ---
+
 
 ## Step 1: BIOS Modifications
 
@@ -181,6 +180,104 @@ Some hardware may require additional configuration after installation.
 - Built-in audio (`Realtek ALC230`) uses `SimpleHDA.kext` + `AppleALC.kext` with `alcid=13`, `built-in` `<00>` on `PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x6)`, and `class-code` `<00800400>` on `PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x1)` so Lilu/AppleALC routes `AppleHDAController` patches to the analog controller (`1022:15E3`).
 - USB mapping is specific to the tested laptop and may require modification on other systems.
 - ACPI tables, device properties, SMBIOS configuration and kernel patches may require adjustments for different hardware.
+
+---
+
+## Tested
+
+- Hardware acceleration - Working
+- Runs without Reduced Transparency
+- USB 3.1 support
+- Touchpad with all working gestures
+- Video playback up to 4K60 (except AV1)
+- Battery backup similar to Windows 11
+- Metal UI works smoothly
+- Built-in speakers work
+- Headphone detection works
+- Ethernet works (1 Gbps)
+- Screen refresh rate 48Hz and 60Hz
+- Charging detection
+- Colors are punchier and more vibrant than Windows
+- Media buttons (Pause, Next, Previous) work perfectly
+
+## Known Issues
+
+- Electron apps and some browsers don't work with hardware acceleration, causing screen artifacts (need to run on software rendering)
+- Apple account cannot be signed in unless you have an officially supported Wi-Fi card (such as Intel Wi-Fi cards)
+- Minor UI lags sometimes
+- Conservation mode cannot be enabled on Tahoe (requires Windows)
+- Touchpad disabling (`Fn + F6`) doesn't work
+- `Fn + F9` screen lock doesn't work
+
+> **Note:** This EFI contains my `MT7902` Wi-Fi configuration (currently working partially). If you want to know more about my Wi-Fi kext, check out [MediaTek-MT7902-for-Tahoe](https://github.com/Mithun-S-0071/MediaTek-MT7902-for-Tahoe.git). If your laptop has a different Wi-Fi card, remove this configuration and set up the driver for the card that came with your laptop.
+
+---
+
+## Screenshots
+
+### Desktop & Lockscreen
+**Desktop**
+![Desktop](screenshots/desktop.png)
+
+**Lockscreen**
+![Lockscreen](screenshots/lockscreen.png)
+
+**About PC**
+![About PC](screenshots/about%20pc.png)
+
+**Storage**
+![Storage](screenshots/storage.png)
+
+### UI, Display & Metal
+**Metal UI**
+![Metal UI](screenshots/metal%20ui.png)
+
+**Appearance**
+![Appearance](screenshots/appearance.png)
+
+**Display**
+![Display](screenshots/display.png)
+
+**App Menu**
+![App Menu](screenshots/app%20menu.png)
+
+**Spotlight**
+![Spotlight](screenshots/spotlight.png)
+
+### Apps
+**Safari**
+![Safari](screenshots/safari.png)
+
+**App Store**
+![App Store](screenshots/app%20store.png)
+
+### Input, Audio, Battery & Bluetooth
+**Touchpad**
+![Touchpad](screenshots/touchpad.png)
+
+**Touchpad 2**
+![Touchpad 2](screenshots/touchpad%202.png)
+
+**Touchpad 3**
+![Touchpad 3](screenshots/touchpad%203.png)
+
+**Keyboard**
+![Keyboard](screenshots/keyboard.png)
+
+**Sound**
+![Sound](screenshots/sound.png)
+
+**Battery**
+![Battery](screenshots/battery.png)
+
+**Bluetooth**
+![Bluetooth](screenshots/bluetooth.png)
+
+**Bluetooth Mouse**
+![Bluetooth Mouse](screenshots/bluetooth%20mouse.png)
+
+**DS4 Controller**
+![DS4 Controller](screenshots/ds4%20controller.png)
 
 ---
 
