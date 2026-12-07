@@ -20,8 +20,8 @@ This EFI is based on testing with the Ryzen 5 2500U variant. It is intended as a
 | **Keyboard** | Lenovo PS/2 Keyboard | Working | VoodooPS2Controller.kext |
 | **Touchpad** | ELAN061E | Working (with gestures) | VoodooI2C.kext + VoodooI2CELAN.kext |
 | **Ethernet** | Realtek RTL8111-family controller | Configuration included | RealtekRTL8111.kext |
-| **Wi-Fi** | Wireless card varies by configuration | Not included | Requires a compatible card-specific driver |
-| **Bluetooth** | Depends on the installed wireless card | Not included | Requires a compatible Bluetooth driver |
+| **Wi-Fi** | MediaTek MT7902 (upgraded) | Working partially | `WTLWireless.kext` + `WTLWirelessNative.kext` |
+| **Bluetooth** | MediaTek MT7902 Bluetooth | Working | `SimpleMtkBtFw.kext` + `SimpleMtkBtPatcher.kext` + `BlueToolFixup.kext` |
 
 ---
 
@@ -91,13 +91,13 @@ Other IdeaPad 330 variants may use different touchpad hardware and require diffe
 
 ---
 
-## Step 4: Wi-Fi — Driver Not Included
+## Step 4: Wi-Fi Configuration (`MT7902` Included)
 
-**No Wi-Fi driver is included in this repository.**
+**This EFI includes my MediaTek `MT7902` Wi-Fi configuration (`WTLWireless.kext` + `WTLWirelessNative.kext`), which is currently working partially.**
 
-The IdeaPad 330-15ARR may have different wireless cards depending on its original configuration or subsequent hardware upgrades.
+For details on the Wi-Fi kext, see [MediaTek-MT7902-for-Tahoe](https://github.com/Mithun-S-0071/MediaTek-MT7902-for-Tahoe.git).
 
-Users must identify their installed wireless card and obtain a compatible macOS driver for that exact hardware.
+If your IdeaPad 330-15ARR has a different wireless card (such as the original Realtek `RTL8821CE`), remove `WTLWireless.kext` / `WTLWirelessNative.kext` and the `mtk*` boot-args, then install a compatible macOS driver for your exact PCI Vendor/Device ID:
 
 ### Original Realtek RTL8821CE
 
@@ -107,9 +107,7 @@ For users still using the original Realtek RTL8821CE PCIe wireless card, one pro
 
 Check its latest releases, supported macOS versions and installation requirements before using it.
 
-### Upgraded or different wireless cards
-
-I have personally upgraded my laptop's original wireless card to a MediaTek MT7902.
+### Checking your wireless card on Windows
 
 However, users may have upgraded to completely different wireless cards. Therefore, this EFI does not include a wireless driver for any particular card.
 
@@ -129,13 +127,9 @@ Do not assume that a driver for one wireless chipset will work with another.
 
 **Bluetooth and Wi-Fi are separate hardware functions and require separate driver configurations.**
 
-Even when both functions are integrated into one wireless combo card, macOS detects and handles them separately.
+This EFI includes `SimpleMtkBtFw.kext`, `SimpleMtkBtPatcher.kext`, and `BlueToolFixup.kext` for the `MT7902` Bluetooth controller.
 
-A working Wi-Fi driver does not automatically enable Bluetooth.
-
-This EFI intentionally does not include Bluetooth-specific kexts.
-
-Users must:
+If you use a different wireless combo card:
 
 1. Identify their Bluetooth hardware separately.
 2. Check its USB hardware ID in Windows Device Manager.
@@ -173,9 +167,8 @@ Some hardware may require additional configuration after installation.
 
 - This EFI targets the Lenovo IdeaPad 330-15ARR with AMD Ryzen 5 2500U.
 - Compatibility with other IdeaPad 330 variants is not guaranteed.
-- No Wi-Fi or Bluetooth drivers are included.
-- Wireless drivers must match the exact installed hardware.
-- Wi-Fi and Bluetooth require separate driver configurations.
+- `MT7902` Wi-Fi (`WTLWireless.kext` + `WTLWirelessNative.kext`) and Bluetooth (`SimpleMtkBtFw.kext` + `SimpleMtkBtPatcher.kext` + `BlueToolFixup.kext`) are included; remove and replace them if your laptop uses a different wireless card.
+- Verbose boot (`-v`) is disabled so macOS boots with the Apple logo and progress bar animation (`1366x768`, `UIScale = 1`).
 - `VoodooI2CELAN.kext` requires matching build ABI with `VoodooI2C.kext` (`2026-12-05` build included) and `-vi2c-force-polling` for full touchpad gestures without freezing.
 - Built-in audio (`Realtek ALC230`) uses `SimpleHDA.kext` + `AppleALC.kext` with `alcid=13`, `built-in` `<00>` on `PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x6)`, and `class-code` `<00800400>` on `PciRoot(0x0)/Pci(0x8,0x1)/Pci(0x0,0x1)` so Lilu/AppleALC routes `AppleHDAController` patches to the analog controller (`1022:15E3`).
 - USB mapping is specific to the tested laptop and may require modification on other systems.
